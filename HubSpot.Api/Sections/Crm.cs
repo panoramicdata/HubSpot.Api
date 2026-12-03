@@ -8,6 +8,18 @@ public class Crm(HttpClient httpClient, RefitSettings refitSettings)
 	public IAssociations Associations { get; init; }
 		= RestService.For<IAssociations>(httpClient, refitSettings);
 
+	/// <summary>
+	/// The version 4 associations API, for associations between any two object types.
+	/// </summary>
+	public IAssociationsV4 AssociationsV4 { get; init; }
+		= RestService.For<IAssociationsV4>(httpClient, refitSettings);
+
+	/// <summary>
+	/// Any CRM object type by name, including notes, emails, calls, meetings, tasks and custom objects.
+	/// </summary>
+	public IObjects Objects { get; init; }
+		= RestService.For<IObjects>(httpClient, refitSettings);
+
 	public ICompanies Companies { get; init; }
 		= RestService.For<ICompanies>(httpClient, refitSettings);
 
